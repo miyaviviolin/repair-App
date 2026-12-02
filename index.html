@@ -96,7 +96,7 @@
       </div>
     </div>
     <div class="footer-bar">
-      <span class="ver-text">Ver.1.0.4</span>
+      <span class="ver-text">Ver.1.0.5</span>
       <span class="ver-text" style="text-align:center;">© 2026 Fukui Dental Clinic. All Rights Reserved.</span>
       <button type="button" class="btn btn-primary" id="enter-btn" disabled style="padding:18px 46px; font-size:22px; border-radius:16px;">入室 ➡</button>
     </div>
@@ -123,7 +123,7 @@
       <div class="list-wrap" id="rep-list"></div>
     </div>
     <div class="footer-bar">
-      <span class="ver-text">Ver.1.0.4</span>
+      <span class="ver-text">Ver.1.0.5</span>
       <button type="button" class="btn" id="exit-btn" style="padding:10px 28px; font-size:15px;">終了</button>
     </div>
   </div>
@@ -274,11 +274,12 @@
         var vBadge = "";
         if (!r.is_returned) {
           if (r.vendor_status === "in_progress") vBadge = '<span style="background:#feebc8; color:#c05621; border:1px solid #f6ad55; padding:3px 9px; border-radius:8px; font-size:12px;">🚚 業者対応中</span>';
-          else if (r.vendor_status === "completed") vBadge = '<span style="background:#b2f5ea; color:#234e52; border:1px solid #4fd1c5; padding:3px 9px; border-radius:8px; font-size:12px;">✨ 修理完了</span>';
+          else if (r.vendor_status === "completed") vBadge = '<span style="background:#c6f6d5; color:#22543d; border:1px solid #48bb78; padding:3px 10px; border-radius:8px; font-size:12px; font-weight:bold;">✨ 修理完了して届いてます！</span>';
         }
+        var canReturn = (r.vendor_status === "completed");
         var actionBtns = r.is_returned
           ? '<button type="button" class="btn btn-neu-sm" onclick="openPrintSlip(' + r.id + ')">🖨 伝票印刷</button><button type="button" class="btn btn-neu-sm" onclick="toggleReturn(' + r.id + ', false)">修理中に戻す</button>'
-          : '<button type="button" class="btn btn-primary" style="padding:5px 11px; font-size:12px;" onclick="toggleReturn(' + r.id + ', true)">✔ 返却完了にする</button>';
+          : '<button type="button" class="btn btn-primary" ' + (canReturn ? '' : 'disabled ') + 'style="padding:5px 11px; font-size:12px;" onclick="toggleReturn(' + r.id + ', true)">✔ 返却完了にする</button>';
         var lotHtml = r.serial_no ? '<span class="lot-pill">Lot No. ' + r.serial_no.replace(/</g,"&lt;") + '</span>' : '';
         return '<div class="rep-card' + (r.is_returned ? ' done' : '') + '">' +
           '<div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">' +
