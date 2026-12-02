@@ -89,7 +89,7 @@
       <div style="font-size:23px; font-weight:bold; line-height:1.4; color:#c53030; text-align:center;">
         <div style="margin-bottom:4px;">～入室方法～</div>
         <div style="display:inline-block; text-align:left; margin:0 auto;">
-          <div>① 職員名を選択</div>
+          <div>①  職員名を選択</div>
           <div>② 【入室】ボタンを押下</div>
         </div>
         <div style="margin-top:8px;">※職員名の新規登録や削除は<br>右上のボタンから行えます</div>
@@ -270,7 +270,7 @@
       box.innerHTML = filtered.map(function(r){
         var badge = r.is_returned
           ? '<span style="background:#c6f6d5; color:#22543d; padding:3px 9px; border-radius:8px; font-size:12px;">✔ 返却・完了済</span>'
-          : '<span style="background:#fed7d7; color:#c53030; padding:3px 9px; border-radius:8px; font-size:12px;">🔧 修理中（お預り中）</span>';
+          : '<span style="background:#fed7d7; color:#c53030; padding:3px 9px; border-radius:8px; font-size:12px;">🔧 修理中（預り中）</span>';
         var actionBtns = r.is_returned
           ? '<button type="button" class="btn btn-neu-sm" onclick="openPrintSlip(' + r.id + ')">🖨 伝票印刷</button><button type="button" class="btn btn-neu-sm" onclick="toggleReturn(' + r.id + ', false)">修理中に戻す</button>'
           : '<button type="button" class="btn btn-primary" style="padding:5px 11px; font-size:12px;" onclick="toggleReturn(' + r.id + ', true)">✔ 返却完了にする</button>';
@@ -279,7 +279,7 @@
           '<div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">' +
             '<div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">' +
               badge +
-              '<span style="font-size:13px; font-weight:bold; color:#742a2a;">お預り日：' + r.deposit_date.replace(/-/g,"/") + '</span>' +
+              '<span style="font-size:13px; font-weight:bold; color:#742a2a;">預り日：' + r.deposit_date.replace(/-/g,"/") + '</span>' +
               '<span style="background:#fff; padding:2px 8px; border-radius:7px; font-size:12px; font-weight:bold;">業者：' + r.vendor + (r.vendor_staff ? '（担当：' + r.vendor_staff.replace(/</g,"&lt;") + '）' : '') + '</span>' +
               '<span style="font-size:12px; color:#8c6b6b;">受付：' + (r.staff_name || '-') + '</span>' +
             '</div>' +
@@ -311,7 +311,7 @@
             '<div style="text-align:right; font-size:12px;"><div>出力日：' + todayStr + '</div><div style="font-weight:bold; font-size:14px; margin-top:2px;">ふくい歯科クリニック</div></div>' +
           '</div>' +
           '<table class="slip-tbl">' +
-            '<tr><th>お預り日</th><td>' + r.deposit_date.replace(/-/g,"/") + '</td><th>返却完了日</th><td>' + todayStr + '</td></tr>' +
+            '<tr><th>預り日</th><td>' + r.deposit_date.replace(/-/g,"/") + '</td><th>返却完了日</th><td>' + todayStr + '</td></tr>' +
             '<tr><th>依頼先業者</th><td>' + r.vendor + '</td><th>業者担当者</th><td>' + (r.vendor_staff || '-') + '</td></tr>' +
             '<tr><th>メーカー</th><td>' + (r.maker || '-') + '</td><th>品名</th><td style="font-weight:bold;">' + r.item_name.replace(/</g,"&lt;") + '</td></tr>' +
             '<tr><th>Lot No.</th><td style="font-weight:bold;">' + (r.serial_no || '-') + '</td><th>貸出品 No.</th><td>' + (r.loaner_no || 'なし') + '</td></tr>' +
