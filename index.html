@@ -38,8 +38,11 @@
     .list-wrap { overflow-y: auto; flex: 1; min-height: 0; padding-right: 4px; }
     .rep-card { background: #f8ecec; border-radius: 16px; padding: 12px 16px; margin-bottom: 10px; box-shadow: 4px 4px 8px #dcc8c8, -4px -4px 8px #ffffff; }
     .rep-card.done { opacity: 0.6; }
-    .rep-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 6px 14px; font-size: 13px; margin-top: 8px; padding-top: 8px; border-top: 1px dashed #dcc8c8; }
-    .lbl { font-size: 11px; color: #8c6b6b; font-weight: bold; }
+    .rep-main { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 10px; margin-top: 8px; padding-top: 8px; border-top: 1px dashed #dcc8c8; }
+    .rep-focus { flex: 1; min-width: 260px; }
+    .rep-title-line { font-size: 17px; font-weight: bold; color: #2d1f1f; line-height: 1.4; }
+    .lot-pill { display: inline-block; background: #fff; border: 1px solid #e2c6c6; color: #742a2a; padding: 1px 9px; border-radius: 8px; font-size: 13px; margin-left: 6px; }
+    .rep-sub-right { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px 12px; font-size: 11px; color: #6e4e4e; background: #f2e2e2; padding: 5px 10px; border-radius: 10px; }
     .est-row { display: flex; gap: 8px; margin-top: 4px; }
     .est-chip { flex: 1; display: flex; align-items: center; justify-content: center; gap: 5px; padding: 8px; border-radius: 10px; background: #f8ecec; box-shadow: 2px 2px 5px #dcc8c8, -2px -2px 5px #ffffff; font-size: 13px; font-weight: bold; cursor: pointer; }
     .est-chip input { width: 15px; height: 15px; accent-color: #e53e3e; margin: 0; }
@@ -71,7 +74,7 @@
       </div>
     </div>
     <div class="footer-bar">
-      <span class="ver-text">Ver.1.0.0</span>
+      <span class="ver-text">Ver.1.0.1</span>
       <span class="ver-text" style="text-align:center;">© 2026 Fukui Dental Clinic. All Rights Reserved.</span>
       <button type="button" class="btn btn-primary" id="enter-btn" disabled style="padding:18px 46px; font-size:22px; border-radius:16px;">入室 ➡</button>
     </div>
@@ -91,14 +94,14 @@
             <option value="DONE">返却・完了済のみ</option>
           </select>
           <button type="button" class="btn btn-primary" id="open-add-btn">＋ 修理依頼を登録</button>
-          <input type="text" id="rep-search" placeholder="品名・Noで検索" oninput="renderList()" style="width:160px; padding:8px 10px; font-size:13px;">
+          <input type="text" id="rep-search" placeholder="品名・Lot No.で検索" oninput="renderList()" style="width:170px; padding:8px 10px; font-size:13px;">
         </div>
       </div>
       <div id="status" style="color:#e53e3e; font-size:12px; font-weight:bold; text-align:center;"></div>
       <div class="list-wrap" id="rep-list"></div>
     </div>
     <div class="footer-bar">
-      <span class="ver-text">Ver.1.0.0</span>
+      <span class="ver-text">Ver.1.0.1</span>
       <button type="button" class="btn" id="exit-btn" style="padding:10px 28px; font-size:15px;">終了</button>
     </div>
   </div>
@@ -131,7 +134,7 @@
       </div>
       <div style="display:flex; gap:10px; margin-bottom:10px; flex-wrap:wrap;">
         <div style="flex:1; min-width:130px;">
-          <label style="font-size:12px; font-weight:bold;">シリアル No.</label>
+          <label style="font-size:12px; font-weight:bold;">Lot No.</label>
           <input type="text" id="r-serial" placeholder="例：0BHY0326" style="margin-top:3px;">
         </div>
         <div style="flex:1; min-width:130px;">
@@ -237,6 +240,7 @@
         var toggleBtn = r.is_returned
           ? '<button type="button" class="btn btn-neu-sm" onclick="toggleReturn(' + r.id + ', false)">修理中に戻す</button>'
           : '<button type="button" class="btn btn-primary" style="padding:5px 11px; font-size:12px;" onclick="toggleReturn(' + r.id + ', true)">✔ 返却完了にする</button>';
+        var lotHtml = r.serial_no ? '<span class="lot-pill">Lot No. ' + r.serial_no.replace(/</g,"&lt;") + '</span>' : '';
         return '<div class="rep-card' + (r.is_returned ? ' done' : '') + '">' +
           '<div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">' +
             '<div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">' +
@@ -247,16 +251,17 @@
             '</div>' +
             '<div style="display:flex; gap:6px;">' + toggleBtn + '<button type="button" class="btn btn-neu-sm" onclick="delRep(' + r.id + ')">削除</button></div>' +
           '</div>' +
-          '<div style="margin-top:8px; font-size:15px; font-weight:bold;">' +
-            (r.maker ? '【' + r.maker.replace(/</g,"&lt;") + '】 ' : '') + r.item_name.replace(/</g,"&lt;") +
-            (r.serial_no ? ' <span style="font-size:12px; color:#742a2a;">(No. ' + r.serial_no.replace(/</g,"&lt;") + ')</span>' : '') +
-            '　<span style="color:#c53030;">症状：' + r.symptom.replace(/</g,"&lt;") + '</span>' +
-          '</div>' +
-          '<div class="rep-grid">' +
-            '<div><span class="lbl">見積り：</span><strong>' + (r.estimate_req || '要') + '</strong></div>' +
-            '<div><span class="lbl">貸出品 No.：</span><strong>' + (r.loaner_no ? r.loaner_no.replace(/</g,"&lt;") : 'なし') + '</strong></div>' +
-            '<div><span class="lbl">付属品：</span><strong>' + (r.accessories ? r.accessories.replace(/</g,"&lt;") : 'なし') + '</strong></div>' +
-            '<div><span class="lbl">送り先：</span><strong>' + (r.destination ? r.destination.replace(/</g,"&lt;") + ' 御中' : '-') + '</strong></div>' +
+          '<div class="rep-main">' +
+            '<div class="rep-focus">' +
+              '<div class="rep-title-line">' + (r.maker ? '【' + r.maker.replace(/</g,"&lt;") + '】 ' : '') + r.item_name.replace(/</g,"&lt;") + lotHtml + '</div>' +
+              '<div style="margin-top:4px; font-size:14px; font-weight:bold; color:#c53030;">故障状況：' + r.symptom.replace(/</g,"&lt;") + '</div>' +
+            '</div>' +
+            '<div class="rep-sub-right">' +
+              '<span>見積り：<strong>' + (r.estimate_req || '要') + '</strong></span>' +
+              '<span>貸出No.：<strong>' + (r.loaner_no ? r.loaner_no.replace(/</g,"&lt;") : 'なし') + '</strong></span>' +
+              '<span>付属品：<strong>' + (r.accessories ? r.accessories.replace(/</g,"&lt;") : 'なし') + '</strong></span>' +
+              '<span>送り先：<strong>' + (r.destination ? r.destination.replace(/</g,"&lt;") + ' 御中' : '-') + '</strong></span>' +
+            '</div>' +
           '</div></div>';
       }).join("");
     }
