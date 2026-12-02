@@ -371,7 +371,8 @@
     document.getElementById("open-add-btn").onclick = function() { setTodayDate(); checkFormReady(); document.getElementById("rep-modal").style.display = "flex"; };
     document.getElementById("rep-close").onclick = function() { document.getElementById("rep-modal").style.display = "none"; };
     document.getElementById("print-close").onclick = function() { document.getElementById("print-modal").style.display = "none"; };
-    document.getElementById("exec-print-btn").onclick = function() { window.print(); };
+    document.getElementById("exec-print-btn").onclick = function() { window.print(); document.getElementById("print-modal").style.display = "none"; };
+
     document.getElementById("rep-save").onclick = async function() {
       var estEl = document.querySelector("input[name='r-est']:checked");
       var payload = {
