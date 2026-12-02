@@ -29,6 +29,7 @@
     .btn:active { box-shadow: inset 2px 2px 5px #dcc8c8, inset -2px -2px 5px #ffffff; }
     .btn-primary { background: #e53e3e; color: #fff; transition: opacity 0.2s; }
     .btn-primary:disabled { opacity: 0.35; cursor: not-allowed; box-shadow: none; }
+    .btn-locked { background: #cbd5e0 !important; color: #718096 !important; cursor: not-allowed !important; box-shadow: none !important; }
     .btn-neu-sm { background: #f8ecec; color: #4a3535; padding: 4px 9px; font-size: 12px; border-radius: 9px; box-shadow: 2px 2px 4px #dcc8c8, -2px -2px 4px #ffffff; white-space: nowrap; }
     select, input[type="text"], input[type="date"] { width: 100%; padding: 9px 11px; border: none; border-radius: 12px; background: #f8ecec; box-shadow: inset 3px 3px 6px #dcc8c8, inset -3px -3px 6px #ffffff; font-size: 14px; color: #4a3535; }
     .login-center { max-width: 720px; width: 100%; margin: 0 auto; text-align: center; }
@@ -96,7 +97,7 @@
       </div>
     </div>
     <div class="footer-bar">
-      <span class="ver-text">Ver.1.0.5</span>
+      <span class="ver-text">Ver.1.0.6</span>
       <span class="ver-text" style="text-align:center;">© 2026 Fukui Dental Clinic. All Rights Reserved.</span>
       <button type="button" class="btn btn-primary" id="enter-btn" disabled style="padding:18px 46px; font-size:22px; border-radius:16px;">入室 ➡</button>
     </div>
@@ -123,7 +124,7 @@
       <div class="list-wrap" id="rep-list"></div>
     </div>
     <div class="footer-bar">
-      <span class="ver-text">Ver.1.0.5</span>
+      <span class="ver-text">Ver.1.0.6</span>
       <button type="button" class="btn" id="exit-btn" style="padding:10px 28px; font-size:15px;">終了</button>
     </div>
   </div>
@@ -277,9 +278,14 @@
           else if (r.vendor_status === "completed") vBadge = '<span style="background:#c6f6d5; color:#22543d; border:1px solid #48bb78; padding:3px 10px; border-radius:8px; font-size:12px; font-weight:bold;">✨ 修理完了して届いてます！</span>';
         }
         var canReturn = (r.vendor_status === "completed");
-        var actionBtns = r.is_returned
-          ? '<button type="button" class="btn btn-neu-sm" onclick="openPrintSlip(' + r.id + ')">🖨 伝票印刷</button><button type="button" class="btn btn-neu-sm" onclick="toggleReturn(' + r.id + ', false)">修理中に戻す</button>'
-          : '<button type="button" class="btn btn-primary" ' + (canReturn ? '' : 'disabled ') + 'style="padding:5px 11px; font-size:12px;" onclick="toggleReturn(' + r.id + ', true)">✔ 返却完了にする</button>';
+        var actionBtns = "";
+        if (r.is_returned) {
+          actionBtns = '<button type="button" class="btn btn-neu-sm" onclick="openPrintSlip(' + r.id + ')">🖨 伝票印刷</button><button type="button" class="btn btn-neu-sm" onclick="toggleReturn(' + r.id + ', false)">修理中に戻す</button>';
+        } else if (canReturn) {
+          actionBtns = '<button type="button" class="btn btn-primary" style="padding:5px 11px; font-size:12px;" onclick="toggleReturn(' + r.id + ', true)">✔ 返却完了にする</button>';
+        } else {
+          actionBtns = '<button type="button" class="btn btn-locked" disabled style="padding:5px 11px; font-size:12px;">✔ 返却完了にする</button>';
+        }
         var lotHtml = r.serial_no ? '<span class="lot-pill">Lot No. ' + r.serial_no.replace(/</g,"&lt;") + '</span>' : '';
         return '<div class="rep-card' + (r.is_returned ? ' done' : '') + '">' +
           '<div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">' +
