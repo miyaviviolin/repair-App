@@ -104,7 +104,7 @@
         <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
           <select id="filter-vendor" onchange="renderList()" style="width:auto; padding:8px 10px; font-size:13px;"><option value="ALL">すべての業者を表示</option></select>
           <select id="filter-status" onchange="renderList()" style="width:auto; padding:8px 10px; font-size:13px;">
-            <option value="OPEN">修理中（お預り中）のみ</option>
+            <option value="OPEN">修理中（預り中）のみ</option>
             <option value="ALL">すべて表示（返却済含む）</option>
             <option value="DONE">返却・完了済のみ</option>
           </select>
@@ -122,14 +122,14 @@
   </div>
   <div class="modal" id="rep-modal">
     <div class="modal-body">
-      <h3 style="margin:0 0 12px; text-align:center; color:#c53030;">🔧 修理お預かり伝票の登録</h3>
+      <h3 style="margin:0 0 12px; text-align:center; color:#c53030;">🔧 修理預かり伝票の登録</h3>
       <div style="display:flex; gap:10px; margin-bottom:10px; flex-wrap:wrap;">
         <div style="flex:1; min-width:140px;">
-          <label style="font-size:12px; font-weight:bold;">お預り日（必須）</label>
+          <label style="font-size:12px; font-weight:bold;">預り日（必須）</label>
           <input type="date" id="r-date" oninput="checkFormReady()" style="margin-top:3px;">
         </div>
         <div style="flex:1.2; min-width:150px;">
-          <label style="font-size:12px; font-weight:bold;">お預り先業者（必須）</label>
+          <label style="font-size:12px; font-weight:bold;">預り先業者（必須）</label>
           <select id="r-vendor" onchange="checkFormReady()" style="margin-top:3px;"></select>
         </div>
         <div style="flex:1; min-width:120px;">
